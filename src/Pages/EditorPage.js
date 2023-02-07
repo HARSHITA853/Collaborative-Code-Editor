@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 import { useLocation, useParams, useNavigate, Navigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import LeftComponent from '../Components/LeftComponent'
+import Output from '../Components/Output'
 // import RightComponent from '../Components/RightComponent'
 
 
@@ -88,10 +89,11 @@ export default function EditorPage() {
   return (
     <>
       <div className='main-eWindow'>
-        <LeftComponent clients={clients}/>
+        {/* <LeftComponent clients={clients}/> */}
         <Editor socketRef={socketRef} roomId={roomId} onCodeChange={(code) => {
           codeRef.current = code;
         }} />
+        <Output/>
         {/* <RightComponent/> */}
 
       </div>

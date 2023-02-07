@@ -13,6 +13,7 @@ import './css/home.css'
 import './css/Editor.css'
 import './css/register.css'
 import './css/Responsive.css'
+import RunContextProvider from "./Context/RunContextProvider";
 function App() {
   return (
     <>
@@ -31,6 +32,7 @@ function App() {
          }
       }}/>
     </div>
+    <RunContextProvider>
     <BrowserRouter>
     <Navbar/>
     <Routes>
@@ -42,9 +44,9 @@ function App() {
       <Route path="/about" element={<About/>}/>
       <Route path="/contact" element={<Contact/>}/>
       <Route path="/editor/:roomId" element={<EditorPage/>}/>
-
     </Routes>
     </BrowserRouter>
+    </RunContextProvider>
     </>
   );
 }

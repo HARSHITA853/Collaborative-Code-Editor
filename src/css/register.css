@@ -12,7 +12,7 @@
   
   }
   .register H1 {
-    font-size: 2rem;
+    font-size: 20px;
     color: white;
     
   }
@@ -28,7 +28,7 @@
     margin: 2px auto;
   }
   .formClass form  p {
-    font-size: 1.4rem;
+    font-size: 14px;
   
   }
   .formClass form  p a{
@@ -40,7 +40,7 @@
     width: 250px;
     height: 33px;
     padding: 3px 10px;
-    font-size: 1.6rem;
+    font-size: 16px;
     border-radius: 6px;
     margin: 5px 0px;
     outline: none;
@@ -87,7 +87,7 @@
     width: 250px;
     height: 33px;
     padding: 3px 10px;
-    font-size: 1.6rem;
+    font-size: 16px;
     border: 2px solid #0053a6;
     border-radius: 6px;
     margin: 5px 0px;
@@ -98,7 +98,7 @@
   }
   input::placeholder{
   font-weight: 100;
-    font-size: 1.4rem;
+    font-size: 14px;
   }
 
   form a{
@@ -106,7 +106,7 @@
   }
 
   form p{
-    font-size: 1.4rem;
+    font-size: 14px;
   }
   form input:active{
     border: 1px solid #0d6efd;
@@ -118,14 +118,14 @@
     padding:  6px;
     width: 75px;
     background-color: #0053a6;
-    font-size: 1.6rem;
+    font-size: 16px;
     color: white;
     border-radius: 6px;
   }
 
 
   .forsignup{
-    font-size: 1.4rem;
+    font-size: 14px;
     display: flex;
     justify-content: space-between;
     gap: 5px;
@@ -135,5 +135,5 @@
    color: #00fff3;
   }
   .login h1{
-    font-size: 2rem;
+    font-size: 20px;
   }

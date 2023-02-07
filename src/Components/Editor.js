@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import 'codemirror/lib/codemirror.css'
 import 'codemirror/mode/clike/clike';
 import 'codemirror/theme/material.css';
@@ -8,11 +8,13 @@ import CodeMirror from 'codemirror';
 import ACTIONS from './Actions';
 import axios from 'axios';
 import Output from './Output';
+import runContext from '../Context/RunContext';
 // import { ConfigProvider } from 'react-avatar';
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const editorRef = useRef(null);
-  const [inputValue,setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState("");
+  const { handleRun } = useContext(runContext);
   useEffect(() => {
     async function init() {
       // console.log(editorRef.current)
@@ -56,20 +58,11 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
         }
       })
   }, [socketRef.current])
- const [outputValue,setOutputValue] = useState("");
-  async function handleRun(){
-    try {
-      const response = await axios.post('http://localhost:5000/api/run',{
-        code:inputValue,
-        language:"cpp"
-      });
-      setOutputValue(response.data.output);
-    } catch (error) {
-      const errOutPut = error.replace("C:\Users\NEW\Desktop\Chaitany_projects\MiniProject\collaborative-editor\Backend\CodesDirectory","")
-      setOutputValue(error);
-    }
-  }
+  const [outputValue, setOutputValue] = useState("");
 
+  async function handleRunClick() {
+    handleRun(inputValue, "cpp")
+  }
   return (
     <div className='midEditor'>
       <div className="filesOption">
@@ -77,12 +70,11 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
           <p>Main.cpp</p>
         </div>
         <div className="run">
-            <i class="fa-solid fa-2xl fa-caret-right"></i>
-            <p onClick={handleRun}>Run</p>
+          <i class="fa-solid fa-2xl fa-caret-right"></i>
+          <p onClick={handleRunClick}>Run</p>
         </div>
       </div>
       <textarea id="textArea"></textarea>
-      <Output outputValue= {outputValue}/>
     </div>
   )
 }

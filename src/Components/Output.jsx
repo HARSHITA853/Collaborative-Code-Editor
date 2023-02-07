@@ -1,6 +1,9 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-function Output({outputValue}) {
+import runContext from '../Context/RunContext'
+function Output() {
+  const{outputValue} = useContext(runContext);
+  // console.log(output)
   return (
     <div className='output'>
       <div className="top-output">
