@@ -1,18 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from 'react-hot-toast';
-import Home from './Components/Home'
-import EditorPage from './Components/EditorPage';
-import CreateRoom from './Components/CreateRoom';
-import Register from './Components/Register';
-import Login from './Components/Login';
-import About from './Components/About'
-import Contact from './Components/Contact'
+import Home from './Pages/Home'
+import EditorPage from './Pages/EditorPage';
+import CreateRoom from './Pages/CreateRoom';
+import Register from './Pages/Register';
+import Login from './Pages/Login';
+import About from './Pages/About'
+import Contact from './Pages/Contact'
 import Navbar from './Components/Navbar';
-import './Components/css/index.css'
-import './Components/css/home.css'
-import './Components/css/Editor.css'
-import './Components/css/register.css'
-import './Components/css/Responsive.css'
+import './css/index.css'
+import './css/home.css'
+import './css/Editor.css'
+import './css/register.css'
+import './css/Responsive.css'
 function App() {
   return (
     <>

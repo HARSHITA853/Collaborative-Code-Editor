@@ -13,13 +13,13 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     // console.log(credentials.password !== credentials.cPassword);
-    if(!credentials.username || !credentials.email || !credentials.password || !credentials.cPassword){
+    console.log(credentials)
+    if(!credentials.username[0] || !credentials.email[0] || !credentials.password[0] || !credentials.cPassword[0]){
       toast.error("All fields are mandetory");
       return
     }
     if (credentials.password[0] !== credentials.cPassword[0]) {
       toast.error("Password and confirm password are not matching");
-
     } else {
       const response = await fetch(`${host}/api/auth/adduser`, {
         method: 'POST',
@@ -38,7 +38,6 @@ export default function Register() {
       }
     }
   }
-
 
   const handleChange = (e) => {
     setCredentials({ ...credentials, [e.target.name]: [e.target.value] });

@@ -4,14 +4,13 @@ const http = require('http');
 const cors = require('cors');
 const ACTIONS = require('../src/Components/Actions');
 require('./db/conn');
+const runRouter = require("./routes/run");
 
 const app = express();
 
 app.use(express.urlencoded({extended:true}));
 app.use(express.json());
-
 app.use(cors());
-
 
 // socket work from here
 const server = http.createServer(app);
@@ -81,9 +80,10 @@ io.on('connection', (socket) => {
 // Routes for the user
 // path will be /api/auth/user
 app.use("/api/auth",router);
-app.get("/",(req,res)=>{
-    res.send("hello from expresss");
-})
+
+
+// Routes for the run
+app.use("/api",runRouter);
 
 const PORT = 5000
 server.listen(PORT, () => console.log(`Listening on port ${PORT}`));

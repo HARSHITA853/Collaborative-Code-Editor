@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect, } from 'react'
-import Editor from './Editor'
+import Editor from '../Components/Editor'
 import { initSocket } from '../socketInit'
-import ACTIONS from './Actions'
+import ACTIONS from '../Components/Actions'
 import toast from 'react-hot-toast'
 import { useLocation, useParams, useNavigate, Navigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
-import LeftComponent from './LeftComponent'
-import RightComponent from './RightComponent'
+import LeftComponent from '../Components/LeftComponent'
+// import RightComponent from '../Components/RightComponent'
 
 
 export default function EditorPage() {
@@ -66,7 +66,9 @@ export default function EditorPage() {
       socketRef.current.off(ACTIONS.JOINED);
       socketRef.current.off(ACTIONS.DISCONNECTED);
     }
-  }, []);
+  }
+  // eslint-disable-next-line
+  , []);
 
 
 
@@ -78,48 +80,19 @@ export default function EditorPage() {
 
   }
 
-  const onLeaveRoomClick = () => {
-    reactNavigator(`/`);
+  // const onLeaveRoomClick = () => {
+  //   reactNavigator(`/`);
 
-  }
+  // }
 
   return (
     <>
-      {/* <nav id="editor-nav">
-        <div className="logo">
-          <img src={logo} alt="logo" />
-          <div className="logo-header">
-            <h1>Collaborative Code Editor</h1>
-            <p>Realtime collaboration</p>
-          </div>
-        </div>
-        <div className="nav-mid">
-          <div className="room-owner">
-          </div>
-          <div className="connected-users">
-            {
-              clients.map((client) => {
-                return <Client key={client.socketId} username={client.username} />
-              })
-            }
-          </div>
-        </div>
-        <div className="invite">
-          <Invite />
-          <button className="HomeButtons" onClick={onLeaveRoomClick}>
-            Leave room
-          </button>
-        </div>
-
-      </nav> */}
-
       <div className='main-eWindow'>
         <LeftComponent clients={clients}/>
-        
         <Editor socketRef={socketRef} roomId={roomId} onCodeChange={(code) => {
           codeRef.current = code;
         }} />
-        <RightComponent/>
+        {/* <RightComponent/> */}
 
       </div>
     </>

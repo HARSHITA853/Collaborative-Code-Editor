@@ -71,8 +71,6 @@ router.get("/getuser", fetchuser, async (req, res) => {
     } catch (err) {
         res.status(400).json({ err: "please authenticate with valid auth token" });
     }
-
-
 });
 
 module.exports = router;

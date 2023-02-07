@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import logo from '../Images/logo.gif'
 import {
-    Link, useLocation, useNavigate
+    Link, useNavigate
 } from "react-router-dom";
 
 export default function Navbar({ others }) {
@@ -13,7 +13,7 @@ export default function Navbar({ others }) {
         localStorage.removeItem('authtoken');
         navigator("/");
     }
-    const location = useLocation();
+    // const location = useLocation();
 
     return (
         <>
