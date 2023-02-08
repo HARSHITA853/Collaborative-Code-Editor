@@ -7,10 +7,11 @@ function Output() {
   return (
     <div className='output'>
       <div className="top-output">
-        <h3>Your output will shown here</h3>
+        <p>Output</p>
       </div>
       <div className="midoutput">
-        {outputValue}
+        <textarea name="output" readOnly value={outputValue}>
+        </textarea>
       </div>
     </div>
   )

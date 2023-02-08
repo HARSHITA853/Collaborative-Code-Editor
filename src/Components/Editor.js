@@ -9,6 +9,7 @@ import ACTIONS from './Actions';
 import axios from 'axios';
 import Output from './Output';
 import runContext from '../Context/RunContext';
+import { toast } from 'react-hot-toast';
 // import { ConfigProvider } from 'react-avatar';
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
@@ -61,7 +62,11 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const [outputValue, setOutputValue] = useState("");
 
   async function handleRunClick() {
-    handleRun(inputValue, "cpp")
+    if(inputValue){
+      handleRun(inputValue, "cpp")
+    }else{
+     toast.error("Code must not be empty");
+    }
   }
   return (
     <div className='midEditor'>
@@ -70,8 +75,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
           <p>Main.cpp</p>
         </div>
         <div className="run">
-          <i class="fa-solid fa-2xl fa-caret-right"></i>
-          <p onClick={handleRunClick}>Run</p>
+          <a onClick={handleRunClick}><i class="fa-solid fa-2xl fa-caret-right"></i> Run </a>
         </div>
       </div>
       <textarea id="textArea"></textarea>

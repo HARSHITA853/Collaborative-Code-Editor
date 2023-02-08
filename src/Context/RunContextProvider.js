@@ -1,23 +1,35 @@
 import runContext from "./RunContext";
 import { useState } from "react";
 import axios from "axios";
+import { toast } from "react-hot-toast";
 const RunContextProvider = (props) => {
-    const [outputValue,setOutputValue] = useState("");
-  async function handleRun(code,language) {
+
+    // clients 
+    const [clients, SetClients] = useState([])
+  // console.log(clients)
+
+
+  const [outputValue, setOutputValue] = useState("");
+  async function handleRun(code, language) {
     try {
-        console.log(code,language)
-      const response = await axios.post(`http://localhost:5000/api/run`, {
-        code: code,
-        language: language,
-      });
+      const response = await axios.post(
+        `${process.env.REACT_APP_BACKEND_URL}/api/run`,
+        {
+          code: code,
+          language: language,
+        }
+      );
       setOutputValue(response.data.output);
+      toast.success("Compiled Succesfully");
     } catch (error) {
-        setOutputValue(error);
+      toast.error("Compilation Failed");
+      setOutputValue(error.error);
     }
   }
-
   return (
-    <runContext.Provider value={{handleRun,outputValue}}>{props.children}</runContext.Provider>
+    <runContext.Provider value={{ handleRun,outputValue,clients,SetClients}}>
+      {props.children}
+    </runContext.Provider>
   );
 };
 export default RunContextProvider;

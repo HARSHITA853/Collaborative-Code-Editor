@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, } from 'react'
+import React, { useState, useRef, useEffect, useContext, } from 'react'
 import Editor from '../Components/Editor'
 import { initSocket } from '../socketInit'
 import ACTIONS from '../Components/Actions'
@@ -7,6 +7,7 @@ import { useLocation, useParams, useNavigate, Navigate } from 'react-router-dom'
 import { io } from 'socket.io-client';
 import LeftComponent from '../Components/LeftComponent'
 import Output from '../Components/Output'
+import runContext from '../Context/RunContext'
 // import RightComponent from '../Components/RightComponent'
 
 
@@ -19,7 +20,7 @@ export default function EditorPage() {
   // console.log(location)
   const reactNavigator = useNavigate();
   // console.log(roomId);
-  const [clients, SetClients] = useState([])
+  const {clients, SetClients} = useContext(runContext);
 
   if (location.state === null) {
     console.log("Inside if condition that checks about direct entry instde the editor page");
@@ -78,7 +79,6 @@ export default function EditorPage() {
     console.log("socket error", err);
     toast.error(err);
     reactNavigator("/");
-
   }
 
   // const onLeaveRoomClick = () => {
@@ -89,12 +89,10 @@ export default function EditorPage() {
   return (
     <>
       <div className='main-eWindow'>
-        {/* <LeftComponent clients={clients}/> */}
         <Editor socketRef={socketRef} roomId={roomId} onCodeChange={(code) => {
           codeRef.current = code;
         }} />
         <Output/>
-        {/* <RightComponent/> */}
 
       </div>
     </>
