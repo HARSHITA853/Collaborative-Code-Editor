@@ -50,7 +50,7 @@ router.post("/login", async (req, res) => {
                 id: user._id
             }
             const authtoken = token.sign(payload, JWT_SECRET);
-            res.status(201).json({ authtoken, success });
+            res.status(201).json({ authtoken, success,username: user.username });
         }
 
     } catch (err) {

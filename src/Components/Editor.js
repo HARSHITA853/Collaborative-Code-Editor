@@ -6,11 +6,8 @@ import 'codemirror/addon/edit/closetag';
 import 'codemirror/addon/edit/closebrackets';
 import CodeMirror from 'codemirror';
 import ACTIONS from './Actions';
-import axios from 'axios';
-import Output from './Output';
 import runContext from '../Context/RunContext';
 import { toast } from 'react-hot-toast';
-// import { ConfigProvider } from 'react-avatar';
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const editorRef = useRef(null);
@@ -58,8 +55,9 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
           editorRef.current.setValue(code);
         }
       })
+      // eslint-disable-next-line
   }, [socketRef.current])
-  const [outputValue, setOutputValue] = useState("");
+  // const [outputValue, setOutputValue] = useState("");
 
   async function handleRunClick() {
     if(inputValue){
@@ -75,7 +73,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
           <p>Main.cpp</p>
         </div>
         <div className="run">
-          <a onClick={handleRunClick}><i class="fa-solid fa-2xl fa-caret-right"></i> Run </a>
+          <a onClick={handleRunClick}><i className="fa-solid fa-2xl fa-caret-right"></i> Run </a>
         </div>
       </div>
       <textarea id="textArea"></textarea>

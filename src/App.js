@@ -37,7 +37,6 @@ function App() {
     <Navbar/>
     <Routes>
       <Route index path="/" element={<Home/>}/>
-      <Route path="/register" element={<Register/>}/>
       <Route path="/login" element={<Login/>}/>
       <Route path="/sign-up" element={<Register/>}/>
       <Route path="/create-room" element={<CreateRoom/>}/>

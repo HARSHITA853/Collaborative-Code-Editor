@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 export default function CreateRoom() {
   const navigate = useNavigate();
   const [id, setId] = useState('')
-  const [username, setUsername] = useState('')
+  const [username, setUsername] = useState(localStorage.getItem('username'))
   const handleRoomIdChange = (e) => {
     setId(e.target.value);
   }

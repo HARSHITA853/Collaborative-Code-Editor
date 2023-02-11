@@ -1,11 +1,10 @@
-import React, { useState, useRef, useEffect, useContext, } from 'react'
+import React, {  useRef, useEffect, useContext, } from 'react'
 import Editor from '../Components/Editor'
 import { initSocket } from '../socketInit'
 import ACTIONS from '../Components/Actions'
 import toast from 'react-hot-toast'
 import { useLocation, useParams, useNavigate, Navigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
-import LeftComponent from '../Components/LeftComponent'
 import Output from '../Components/Output'
 import runContext from '../Context/RunContext'
 // import RightComponent from '../Components/RightComponent'
@@ -20,10 +19,10 @@ export default function EditorPage() {
   // console.log(location)
   const reactNavigator = useNavigate();
   // console.log(roomId);
-  const {clients, SetClients} = useContext(runContext);
+  const { SetClients} = useContext(runContext);
 
   if (location.state === null) {
-    console.log("Inside if condition that checks about direct entry instde the editor page");
+    // console.log("Inside if condition that checks about direct entry instde the editor page");
     <Navigate to="/" replace={true} />
   }
   useEffect(() => {
@@ -39,25 +38,26 @@ export default function EditorPage() {
 
       // listening to JOINED
       socketRef.current.on(
-        ACTIONS.JOINED, ({ clients, username, sockedId }) => {
-          if (username !== location.state.username) {
-            toast.success(`${username} joined the room`);
-            console.log(`${username} joined the room`)
-          }
-          SetClients(clients)
-          socketRef.current.emit(ACTIONS.SYNC_CODE, ({ sockedId, code }) => {
-            io.to(sockedId).emit(ACTIONS.CODE_CHANGE, { code });
-          })
+        ACTIONS.JOINED,
+        ({ clients, username, socketId }) => {
+            if (username !== location.state?.username) {
+                toast.success(`${username} joined the room.`);
+                console.log(`${username} joined`);
+            }
+            SetClients(clients);
+            socketRef.current.emit(ACTIONS.SYNC_CODE, {
+                code: codeRef.current,
+                socketId,
+            });
         }
-      )
+    );
       //listening for disconnecting
       socketRef.current.on(ACTIONS.DISCONNECTED, ({ socketId, username, clients }) => {
         toast.success(`${username} left the meet`);
         // console.log(`${username} left the meet`);
         SetClients((prev) => {
-          return prev.filter((client) => client.sockedId !== socketId)
+          return prev.filter((client) => client.socketId !== socketId)
         })
-        SetClients(clients)
         // console.log(SetClients(clients))
 
       })

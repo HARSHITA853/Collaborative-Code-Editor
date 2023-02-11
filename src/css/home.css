@@ -38,16 +38,16 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 10px;
   color: white;
 }
 
 
 .nav-mid {
-  width: 350px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-left: 25px;
+  gap: 10px;
 }
 
 .nav-mid li {
@@ -133,4 +133,15 @@ main button {
 main button:hover {
   background-color: #162534;
   cursor: pointer;
+}
+
+.client-div{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.invite{
+  background: #044a10;
 }

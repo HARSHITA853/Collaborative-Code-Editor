@@ -28,6 +28,7 @@ export default function Login() {
     if (result.success === true) {
       toast.success('Sucessfully login ');
       localStorage.setItem("authtoken",result.authtoken);
+      localStorage.setItem("username",result.username);
       navigator("/create-room");
     } else {
       toast.error("Email or password is wrong");

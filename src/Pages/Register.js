@@ -16,7 +16,6 @@ export default function Register() {
     console.log(credentials)
     if(!credentials.username[0] || !credentials.email[0] || !credentials.password[0] || !credentials.cPassword[0]){
       toast.error("All fields are mandetory");
-      return
     }
     if (credentials.password[0] !== credentials.cPassword[0]) {
       toast.error("Password and confirm password are not matching");
