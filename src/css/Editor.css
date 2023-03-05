@@ -19,41 +19,23 @@
   gap: 10px;
   padding: 4px;
 }
-.filesOption {
-  width: 100%;
+
+.out-chat{
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 20px;
   align-items: center;
-  text-align: left;
+  justify-content: center;
 }
-.file {
-  align-items: start;
-}
-.file p {
-  font-size: 16px;
-  padding: 2px;
-}
-.run a {
-  background: #044a10;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  cursor: pointer;
-  margin-right: 20px;
-  border-radius: 10px;
-  color: white;
-  text-decoration: none;
-  gap: 5px;
-  padding: 0.75rem 0.5rem;
-}
+
+
 .output {
   border-radius: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 4px;
-  width: 25%;
+  width: 100%;
   color: white;
   align-self: flex-start;
 }
@@ -79,9 +61,70 @@
 
 .top-output p{
   font-size: 16px;
-
 }
 
+
+.filesOption {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+.file {
+  align-items: start;
+}
+.file p {
+  font-size: 16px;
+  padding: 2px;
+}
+.file input {
+  font-size: 16px;
+  padding: 3px 5px;
+  border-radius: 5px;
+}
+.file input {
+  border: 2px solid black;
+  border-radius: 6px;
+  padding: 5px 5px;
+  font-size: 16px;
+  color: white;
+  width: 200px;
+  outline: none;
+  background-color: #1c2333;
+  border: 1px solid #0053a6;
+}
+
+.file input[type=button]:hover {
+  cursor: pointer;
+}
+
+.run p {
+  background: #044a10;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  cursor: pointer;
+  margin-right: 20px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  gap: 5px;
+  padding: 0.75rem 0.5rem;
+}
+.savefile{
+  font-size: 16px;
+  border-radius: 8px;
+  padding: 0.5em .7em;
+  background-color: #044a10;
+  color: white;
+}
+
+.savefile:hover {
+  background-color: #0053a6;
+  cursor: pointer;
+}
 
 .CodeMirror {
   height: 100% !important;
@@ -95,57 +138,5 @@
   border: 1px solid #0d6efd;
 }
 .CodeMirror:hover {
-  border: 1px solid #4d70a5;
-}
-.connected {
-  /* border: 1px solid rgb(190, 184, 184); */
-  height: 25%;
-}
-*/ .connected p {
-  font-size: 14px;
-  margin-left: 8px;
-}
-.connected {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-}
-.clients {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 10px;
-}
-
-/* rihgt component */
-.RightComponent {
-  width: 15%;
-  border-radius: 15px;
-  margin: 0px 5px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  color: white;
-}
-
-.terminal {
-  height: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.terminalArea {
-  height: 80%;
-  border-radius: 15px;
-  margin: 0px 5px;
-}
-
-.terminalArea:active {
-  border: 1px solid #0d6efd;
-}
-.terminalArea:hover {
   border: 1px solid #4d70a5;
 }

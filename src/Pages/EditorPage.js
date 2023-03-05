@@ -4,10 +4,9 @@ import { initSocket } from '../socketInit'
 import ACTIONS from '../Components/Actions'
 import toast from 'react-hot-toast'
 import { useLocation, useParams, useNavigate, Navigate } from 'react-router-dom';
-import { io } from 'socket.io-client';
 import Output from '../Components/Output'
 import runContext from '../Context/RunContext'
-// import RightComponent from '../Components/RightComponent'
+import Chatspace from '../Components/Chatspace'
 
 
 export default function EditorPage() {
@@ -15,15 +14,19 @@ export default function EditorPage() {
   const codeRef = useRef(null)
   const location = useLocation();
   const { roomId } = useParams();
-
-  // console.log(location)
   const reactNavigator = useNavigate();
-  // console.log(roomId);
+
   const { SetClients} = useContext(runContext);
 
   if (location.state === null) {
-    // console.log("Inside if condition that checks about direct entry instde the editor page");
     <Navigate to="/" replace={true} />
+  }
+  
+  // handle errors
+  function handleErrors(err){
+    console.log("socket error", err);
+    toast.error(err);
+    reactNavigator("/");
   }
   useEffect(() => {
     const init = async () => {
@@ -54,11 +57,9 @@ export default function EditorPage() {
       //listening for disconnecting
       socketRef.current.on(ACTIONS.DISCONNECTED, ({ socketId, username, clients }) => {
         toast.success(`${username} left the meet`);
-        // console.log(`${username} left the meet`);
         SetClients((prev) => {
           return prev.filter((client) => client.socketId !== socketId)
         })
-        // console.log(SetClients(clients))
 
       })
     }
@@ -74,28 +75,18 @@ export default function EditorPage() {
 
 
 
-  // handle errors
-  const handleErrors = (err) => {
-    console.log("socket error", err);
-    toast.error(err);
-    reactNavigator("/");
-  }
-
-  // const onLeaveRoomClick = () => {
-  //   reactNavigator(`/`);
-
-  // }
-
   return (
     <>
       <div className='main-eWindow'>
         <Editor socketRef={socketRef} roomId={roomId} onCodeChange={(code) => {
           codeRef.current = code;
         }} />
+        <div className='out-chat'>
         <Output/>
-
+        <Chatspace socketRef={socketRef} roomId={roomId} username={location.state.username}/>
+        </div>
+        
       </div>
     </>
-
   )
 }

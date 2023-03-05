@@ -2,17 +2,12 @@
    background  #0e1525
    file structure   #2b3245
 */
-* {
-  margin: 0;
-  padding: 0;
-}
-
-#root {
-  min-height: 100vh;
-}
 
 body {
   background-color: #0e1525;
+}
+body::-webkit-scrollbar{
+  display: none;
 }
 
 .main {

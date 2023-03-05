@@ -5,6 +5,7 @@ const cors = require("cors");
 const ACTIONS = require("../src/Components/Actions");
 require("./db/conn");
 const runRouter = require("./routes/run");
+const filesRouter = require("./routes/file");
 
 const app = express();
 
@@ -41,10 +42,7 @@ io.on("connection", (socket) => {
   socket.on(ACTIONS.JOIN, ({ roomId, username }) => {
     userSocketMap[socket.id] = username;
     socket.join(roomId);
-    console.log(userSocketMap);
     const clients = getAllConnectedClients(roomId);
-    console.log(typeof clients);
-    console.log(clients);
     clients.forEach(({ socketId }) => {
       io.to(socketId).emit(ACTIONS.JOINED, {
         clients,
@@ -58,6 +56,13 @@ io.on("connection", (socket) => {
     socket.on(ACTIONS.SYNC_CODE, ({ socketId, code }) => {
         io.to(socketId).emit(ACTIONS.CODE_CHANGE, { code });
     });
+
+    // send message 
+    socket.on(ACTIONS.SENDMESSAGE,({roomId,username,message,time})=>{
+      console.log(roomId,username,message,time);
+      socket.to(roomId).emit(ACTIONS.RECEIVEMESSAGE,{roomId,username,message,time});
+    })
+
     socket.on("disconnecting", () => {
       const rooms = [...socket.rooms];
       rooms.forEach((roomId) => {
@@ -82,6 +87,8 @@ app.use("/api/auth", router);
 
 // Routes for the run
 app.use("/api", runRouter);
+// routes for the files
+app.use("/api/files",filesRouter);
 
 const PORT = 5000;
 server.listen(PORT, () => console.log(`Listening on port ${PORT}`));

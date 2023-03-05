@@ -1,0 +1,172 @@
+@media screen and (max-width: 1024px) {
+  #main-nav {
+  }
+  .nav-mid {
+    gap: 2px;
+  }
+
+  main {
+  }
+
+  main h1 {
+    font-size: 40px;
+  }
+
+  .main-para {
+    text-align: center;
+    width: 690px;
+    margin-top: 15px;
+  }
+
+  main p {
+    color: white;
+    font-size: 20px;
+  }
+
+  main button {
+    height: 60px;
+    width: 160px;
+    font-size: 20px;
+    /* font-weight: bold; */
+    /* border: 1px solid black; */
+    border-radius: 8px;
+    margin: 15px 0px;
+    background-color: #0053a6;
+    color: white;
+  }
+
+  .cr-box {
+    width: 500px;
+    /* gap: 2px; */
+  }
+  .logo-section {
+  }
+  .logo-section img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+  }
+  .logo-head h1 {
+    font-size: 20px;
+  }
+  .logo-head p {
+    font-size: 16px;
+  }
+  .cr-box .form-section {
+    margin-top: 0;
+  }
+}
+@media screen and (max-width: 768px) {
+}
+@media screen and (max-width: 640px) {
+  main {
+  }
+
+  main h1 {
+    font-size: 30px;
+  }
+  .main-para {
+    width: inherit;
+  }
+  .main-para p {
+    font-size: 16px;
+    width: 400px;
+    margin: 0px auto;
+  }
+
+  main p {
+    color: white;
+    font-size: 16px;
+  }
+
+  main button {
+    height: 50px;
+    width: 130px;
+    padding: 5px 2px;
+    font-size: 16px;
+  }
+
+  .nav-mid li a {
+    font-size: 14px;
+  }
+  .HomeButtons {
+    font-size: 14px;
+    width: 60px;
+  }
+
+  .cr-box {
+    height: 350px;
+    width: 450px;
+  }
+  .cr-box p {
+    font-size: 14px;
+  }
+  .logo-section img {
+    width: 80px;
+    height: 80px;
+  }
+  .logo-head h1 {
+    font-size: 18px;
+  }
+  .logo-head p {
+    font-size: 14px;
+  }
+  .cr-box .form-section p {
+    font-size: 14px;
+  }
+  .cr-box .form-section input {
+    font-size: 14px;
+    margin: 0;
+    width: 300px;
+  }
+  .cr-box .form-section {
+    margin-top: 0;
+  }
+  .form-section input[type="button"] {
+    width: 75px;
+  }
+}
+
+@media screen and (max-width: 450px) {
+  main {
+  }
+
+  main h1 {
+    font-size: 24px;
+  }
+
+  .main-para p {
+    font-size: 14px;
+    width: inherit;
+    padding: 2px;
+  }
+
+  main p {
+    font-size: 14px;
+  }
+
+  main button {
+  }
+
+  .cr-box {
+    width: 300px;
+  }
+  .cr-box .form-section input {
+    font-size: 14px;
+    margin: 0;
+    width: 250px;
+  }
+  .form-section input[type="button"] {
+    width: 75px;
+  }
+  .logo-section img {
+    width: 60px;
+    height: 60px;
+  }
+  .logo-head h1 {
+    font-size: 16px;
+  }
+  .logo-head p {
+    font-size: 14px;
+  }
+}

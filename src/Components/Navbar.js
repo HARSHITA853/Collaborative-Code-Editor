@@ -6,6 +6,8 @@ import Client from "./Client";
 import { toast } from "react-hot-toast";
 import { useLocation } from "react-router-dom";
 
+
+
 export default function Navbar({ others }) {
   const { clients } = useContext(runContext);
   const reactNavigator = useNavigate();

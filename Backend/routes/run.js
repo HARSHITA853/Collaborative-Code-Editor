@@ -16,6 +16,7 @@ runRouter.post("/run", async (req, res) => {
         if(JavaOutout.stdout){
           res.status(203).json({success:true , output:JavaOutout.stdout});
         }else{
+          
           res.status(203).json({success:true , output:JavaOutout.stderr});
         }
       }  
@@ -25,7 +26,9 @@ runRouter.post("/run", async (req, res) => {
         if(cppOutput.stdout){
           res.status(203).json({success:true , output:cppOutput.stdout});
         }else{
-          res.status(203).json({success:true , output:cppOutput.stderr});
+          const regex = /\w.cpp:/
+          const err = cppOutput.stderr.split(regex);
+          res.status(203).json({success:true , output:err[2]});
         }
       }
     } catch (err) {

@@ -1,48 +1,48 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
-import 'codemirror/lib/codemirror.css'
-import 'codemirror/mode/clike/clike';
-import 'codemirror/theme/material.css';
-import 'codemirror/addon/edit/closetag';
-import 'codemirror/addon/edit/closebrackets';
-import CodeMirror from 'codemirror';
-import ACTIONS from './Actions';
-import runContext from '../Context/RunContext';
-import { toast } from 'react-hot-toast';
+import React, { useContext, useEffect, useRef} from "react";
+import "codemirror/lib/codemirror.css";
+import "codemirror/mode/clike/clike";
+import "codemirror/theme/material.css";
+import "codemirror/addon/edit/closetag";
+import "codemirror/addon/edit/closebrackets";
+import CodeMirror from "codemirror";
+import ACTIONS from "./Actions";
+import runContext from "../Context/RunContext";
+import { toast } from "react-hot-toast";
+import PrevDataContext from "../Context/PrevDataContext";
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const editorRef = useRef(null);
-  const [inputValue, setInputValue] = useState("");
-  const { handleRun } = useContext(runContext);
+  const { handleRun, inputValue, setInputValue, createFile } =
+    useContext(runContext);
+
+  const {fileName, setFileName } = useContext(PrevDataContext);
+
   useEffect(() => {
     async function init() {
-      // console.log(editorRef.current)
-      editorRef.current = CodeMirror.fromTextArea(document.getElementById('textArea'), {
-        mode: { name: 'clike', json: true },
-        theme: 'material',
-        autoCloseBrackets: true,
-        autoCloseTags: true,
-        lineNumbers: true,
-        indentUnit: 6,
-        smartIndent: true,
-        tabSize: 6
-      }
+      editorRef.current = CodeMirror.fromTextArea(
+        document.getElementById("textArea"),
+        {
+          mode: { name: "clike", json: true },
+          theme: "material",
+          autoCloseBrackets: true,
+          autoCloseTags: true,
+          lineNumbers: true,
+          indentUnit: 6,
+          tabSize: 6,
+        }
       );
-      editorRef.current.on('change', (instance, changes) => {
-        // console.log('changes',changes);
+      editorRef.current.on("change", async (instance, changes) => {
         const { origin } = changes;
-        // console.log(origin)
         const code = instance.getValue();
         onCodeChange(code);
-        setInputValue(code)
-        if (origin !== 'setValue') {
+        setInputValue(code);
+        if (origin !== "setValue") {
           socketRef.current.emit(ACTIONS.CODE_CHANGE, {
             roomId,
             code,
-          })
+          });
         }
-        // console.log(code);
-      })
-      // editorRef.current.setValue("Console.log('hello')");
+      });
     }
     init();
     // eslint-disable-next-line
@@ -54,33 +54,50 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
         if (code !== null) {
           editorRef.current.setValue(code);
         }
-      })
-      // eslint-disable-next-line
-  }, [socketRef.current])
-  // const [outputValue, setOutputValue] = useState("");
+      });
+    // eslint-disable-next-line
+  }, [socketRef.current]);
 
   async function handleRunClick() {
-    if(inputValue){
-      handleRun(inputValue, "cpp")
-    }else{
-     toast.error("Code must not be empty");
+    if (inputValue) {
+      handleRun(inputValue, "cpp");
+    } else {
+      toast.error("Code must not be empty");
     }
   }
+  async function handleSave(e) {
+    e.preventDefault();
+    const {success,err} = await createFile(fileName, inputValue, roomId);
+    if (success) {
+      toast.success("Saved successfully");
+    } else {
+      toast.error(err);
+    }
+  }
+
   return (
-    <div className='midEditor'>
+    <div className="midEditor">
       <div className="filesOption">
         <div className="file">
-          <p>Main.cpp</p>
+          <input
+            type="text"
+            name="filename"
+            value={fileName}
+            onChange={(e) => setFileName(e.target.value)}
+          />
         </div>
         <div className="run">
-          <a onClick={handleRunClick}><i className="fa-solid fa-2xl fa-caret-right"></i> Run </a>
+          <p onClick={handleRunClick}>
+            <i className="fa-solid fa-2xl fa-caret-right"></i> Run
+          </p>
         </div>
+        <button className="savefile" onClick={handleSave}>
+          Save
+        </button>
       </div>
       <textarea id="textArea"></textarea>
     </div>
-  )
-}
+  );
+};
 
-export default Editor
-
-
+export default Editor;

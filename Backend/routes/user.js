@@ -63,9 +63,8 @@ router.post("/login", async (req, res) => {
 router.get("/getuser", fetchuser, async (req, res) => {
     try {
         const _id = req.user.id;
-        // console.log(_id);
+        console.log(_id)
         const user = await User.findById({ _id }).select("-password");
-        // console.log(user);
         const success = true;
         res.status(203).json({ msg: "valid user with its token", success, user });
     } catch (err) {
