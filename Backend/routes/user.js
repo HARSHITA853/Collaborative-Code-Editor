@@ -1,75 +1,65 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const User = require("../models/User");
-const token = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
-const fetchuser = require("../middleware/fetchuser");
-// please state it in the enivironment file
-const JWT_SECRET = "SurajChaitanyTaj";
+const httpCodes = require("http-status-codes");
 
+// models
+const User = require("../models/User");
+const token = require("jsonwebtoken");
+
+// middleware
+const fetchuser = require("../middleware/fetchuser");
 
 // sign up the user
 router.post("/adduser", async (req, res) => {
-    try {
-        const salt = await bcrypt.genSalt(10);
-
-        let { username, email } = req.body;
-
-        let hashPassword = await bcrypt.hash(req.body.password, salt);
-        let password = hashPassword;
-        const user = await new User({ username, email, password });
-        const result = await user.save();
-        let success =true
-        res.status(203).json({ result,success });
-
-    } catch (err) {
-        let success = false;
-        res.status(400).json({ err: "Email already exists",success });
-    }
+  try {
+    let { username, email, password } = req.body;
+    const result = await User.create({ username, email, password });
+    res.status(httpCodes.StatusCodes.CREATED).json({ result, success: true });
+  } catch (err) {
+    res
+      .status(httpCodes.StatusCodes.BAD_REQUEST)
+      .json({ err: err.message, success: false });
+  }
 });
 
-
-
-// login 
+// login
 router.post("/login", async (req, res) => {
-    try {
-        const { email, password } = req.body;
-        const user = await User.findOne({ email });
-        // console.log(user);
-
-        // checking the password is correct 
-        const hashedInputPass = await bcrypt.compare(password, user.password)
-        // console.log(hashedInputPass);
-        if (!hashedInputPass) {
-            let success = false;
-            res.status(404).send({ success });
-        }
-        else {
-            let success = true;
-            const payload = {
-                id: user._id
-            }
-            const authtoken = token.sign(payload, JWT_SECRET);
-            res.status(201).json({ authtoken, success,username: user.username });
-        }
-
-    } catch (err) {
-        res.status(400).json({ err: "incorrect credentials" });
+  try {
+    const { email, password } = req.body;
+    const user = await User.findOne({ email });
+    if (!(await user.comparePassword(password))) {
+      res
+        .status(httpCodes.StatusCodes.BAD_REQUEST)
+        .send({ success: false, err: "Invalid Credentials" });
+    } else {
+      const authtoken = await user.createToken();
+      res
+        .status(httpCodes.StatusCodes.OK)
+        .json({ authtoken, success: true, username: user.username });
     }
-
+  } catch (err) {
+    res
+      .status(httpCodes.StatusCodes.BAD_REQUEST)
+      .json({ err: err.message, success: false });
+  }
 });
 
 // Get datails of the user
 router.get("/getuser", fetchuser, async (req, res) => {
-    try {
-        const _id = req.user.id;
-        console.log(_id)
-        const user = await User.findById({ _id }).select("-password");
-        const success = true;
-        res.status(203).json({ msg: "valid user with its token", success, user });
-    } catch (err) {
-        res.status(400).json({ err: "please authenticate with valid auth token" });
-    }
+  try {
+    const _id = req.user.id;
+    const user = await User.findById({ _id }).select("-password");
+    res
+      .status(203)
+      .json({ msg: "valid user with its token", success: true, user });
+  } catch (err) {
+    res
+      .status(400)
+      .json({
+        success: false,
+        err: "please authenticate with valid auth token",
+      });
+  }
 });
 
 module.exports = router;

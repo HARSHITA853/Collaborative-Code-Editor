@@ -1,40 +1,30 @@
-const mongoose = require('mongoose');
-const validator = require('validator');
+const mongoose = require("mongoose");
+
 // schema
-const fileSchema = new mongoose.Schema({
+const fileSchema = new mongoose.Schema(
+  {
     filename: {
-        type: String,
-        required: true
+      type: String,
+      required: [true, "Please provide Filename"],
     },
-    data:{
-        type:String,
+    data: {
+      type: String,
     },
-    roomId:{
-        type:String,
-        require:true,
-        unique:true,
-        immutable:true
+    roomId: {
+      type: String,
+      unique: true,
+      immutable: true,
+      require: [true, "Please provide roomId"],
     },
-    // role:{
-    //     type:String,
-    //     enum: ["Editor", "Viewer"],
-    //     default: "Viewer"
-    // },
-    createdAt:{
-        type:Date,
-        default:Date.now,
-        immutable:true
+    recordedBy: {
+      type: [mongoose.SchemaTypes.ObjectId],
+      ref: "User",
+      require: [true, "Please provide user"],
     },
-    updatedAt:{
-        type:Date,
-        default: Date.now
-    },
-    recordedBy:{
-        type:[mongoose.SchemaTypes.ObjectId],
-        ref:"User"
-    }
-});
+  },
+  { timestamps: true }
+);
 
 // model
-const File = new mongoose.model("File",fileSchema);
+const File = new mongoose.model("File", fileSchema);
 module.exports = File;

@@ -23,9 +23,11 @@
 .out-chat{
   display: flex;
   flex-direction: column;
+  height: inherit;
   gap: 20px;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  flex-grow: 1;
 }
 
 
@@ -38,6 +40,7 @@
   width: 100%;
   color: white;
   align-self: flex-start;
+  margin-top: 40px;
 }
 .midoutput textarea{
   background: #1e222c;
@@ -59,6 +62,15 @@
   border: 1px solid #4d70a5;
 }
 
+
+.chat-icon{
+  border: 1px solid white;
+  padding: .7rem;
+  border-radius: 50%;
+}
+.chat-icon i{
+  color: white;
+}
 .top-output p{
   font-size: 16px;
 }

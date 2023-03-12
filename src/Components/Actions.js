@@ -6,6 +6,7 @@ const ACTIONS={
         DISCONNECTED:'disconnected',
         CODE_CHANGE:'code-change',
         SYNC_CODE:'sync-code',
+        SYNC_MESSAGE:'sync-message',
         LEAVE:'leave'
 };
 module.exports=ACTIONS;

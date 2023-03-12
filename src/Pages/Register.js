@@ -12,12 +12,12 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // console.log(credentials.password !== credentials.cPassword);
-    console.log(credentials)
     if(!credentials.username[0] || !credentials.email[0] || !credentials.password[0] || !credentials.cPassword[0]){
       toast.error("All fields are mandetory");
     }
-    if (credentials.password[0] !== credentials.cPassword[0]) {
+    if(credentials.password[0].length !== 8){
+      toast.error("Password must be of length 8");
+    }else if (credentials.password[0] !== credentials.cPassword[0]) {
       toast.error("Password and confirm password are not matching");
     } else {
       const response = await fetch(`${host}/api/auth/adduser`, {

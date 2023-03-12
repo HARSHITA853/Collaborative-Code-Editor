@@ -1,10 +1,11 @@
-import React, { useContext, useEffect, useRef} from "react";
+import React, { useContext, useEffect, useRef } from "react";
 import "codemirror/lib/codemirror.css";
 import "codemirror/mode/clike/clike";
 import "codemirror/theme/material.css";
 import "codemirror/addon/edit/closetag";
 import "codemirror/addon/edit/closebrackets";
 import CodeMirror from "codemirror";
+
 import ACTIONS from "./Actions";
 import runContext from "../Context/RunContext";
 import { toast } from "react-hot-toast";
@@ -15,7 +16,15 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const { handleRun, inputValue, setInputValue, createFile } =
     useContext(runContext);
 
-  const {fileName, setFileName } = useContext(PrevDataContext);
+  const {
+    fileName,
+    setFileName,
+    getFile,
+    prevData,
+    saveButtonName,
+    setSaveButtonName,
+    updateFile,
+  } = useContext(PrevDataContext);
 
   useEffect(() => {
     async function init() {
@@ -58,6 +67,12 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
     // eslint-disable-next-line
   }, [socketRef.current]);
 
+  useEffect(() => {
+    getFile(roomId);
+    editorRef.current.setValue(prevData);
+    // eslint-disable-next-line
+  }, [prevData]);
+
   async function handleRunClick() {
     if (inputValue) {
       handleRun(inputValue, "cpp");
@@ -67,11 +82,22 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
   }
   async function handleSave(e) {
     e.preventDefault();
-    const {success,err} = await createFile(fileName, inputValue, roomId);
-    if (success) {
-      toast.success("Saved successfully");
+    if (saveButtonName === "Save") {
+      let success = await createFile(fileName, inputValue, roomId);
+      if (success) {
+        setSaveButtonName("Update");
+        toast.success("Saved successfully");
+      } else {
+        toast.error("something wents wrong");
+      }
     } else {
-      toast.error(err);
+      let success = await updateFile(roomId, fileName, inputValue);
+      if (success) {
+        setSaveButtonName("Update");
+        toast.success("Saved successfully");
+      } else {
+        toast.error("something wents wrong");
+      }
     }
   }
 
@@ -92,7 +118,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
           </p>
         </div>
         <button className="savefile" onClick={handleSave}>
-          Save
+          {saveButtonName}
         </button>
       </div>
       <textarea id="textArea"></textarea>

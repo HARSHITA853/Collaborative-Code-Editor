@@ -7,6 +7,7 @@ import { useLocation, useParams, useNavigate, Navigate } from 'react-router-dom'
 import Output from '../Components/Output'
 import runContext from '../Context/RunContext'
 import Chatspace from '../Components/Chatspace'
+import ChatContext from '../Context/ChatContext'
 
 
 export default function EditorPage() {
@@ -17,6 +18,8 @@ export default function EditorPage() {
   const reactNavigator = useNavigate();
 
   const { SetClients} = useContext(runContext);
+  const {sendMessage} = useContext(ChatContext)
+
 
   if (location.state === null) {
     <Navigate to="/" replace={true} />
@@ -45,18 +48,23 @@ export default function EditorPage() {
         ({ clients, username, socketId }) => {
             if (username !== location.state?.username) {
                 toast.success(`${username} joined the room.`);
-                console.log(`${username} joined`);
+                sendMessage(socketRef.current,username,roomId,`${username} joined the chat!!`)
             }
             SetClients(clients);
             socketRef.current.emit(ACTIONS.SYNC_CODE, {
                 code: codeRef.current,
                 socketId,
             });
+            // socketRef.current.emit(ACTIONS.SYNC_MESSAGE, {
+            //     socketId,
+            // });
+
         }
     );
       //listening for disconnecting
       socketRef.current.on(ACTIONS.DISCONNECTED, ({ socketId, username, clients }) => {
         toast.success(`${username} left the meet`);
+        sendMessage(socketRef.current,username,roomId,`${username} left the chat!!`)
         SetClients((prev) => {
           return prev.filter((client) => client.socketId !== socketId)
         })
@@ -72,8 +80,6 @@ export default function EditorPage() {
   }
   // eslint-disable-next-line
   , []);
-
-
 
   return (
     <>

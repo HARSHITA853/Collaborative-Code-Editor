@@ -16,6 +16,7 @@ import "./css/Responsive.css";
 import "./css/chat.css";
 import RunContextProvider from "./Context/RunContextProvider";
 import PrevDataProvider from "./Context/PrevDataProvider";
+import ChatContextProvider from "./Context/ChatContextProvider";
 function App() {
   return (
     <>
@@ -39,17 +40,19 @@ function App() {
       <RunContextProvider>
         <BrowserRouter>
           <Navbar />
-            <PrevDataProvider>
-          <Routes>
-            <Route index path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/sign-up" element={<Register />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-              <Route path="/create-room" element={<CreateRoom />} />
-              <Route path="/editor/:roomId" element={<EditorPage />} />
-          </Routes>
-            </PrevDataProvider>
+          <PrevDataProvider>
+            <ChatContextProvider>
+              <Routes>
+                <Route index path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/sign-up" element={<Register />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/create-room" element={<CreateRoom />} />
+                <Route path="/editor/:roomId" element={<EditorPage />} />
+              </Routes>
+            </ChatContextProvider>
+          </PrevDataProvider>
         </BrowserRouter>
       </RunContextProvider>
     </>
