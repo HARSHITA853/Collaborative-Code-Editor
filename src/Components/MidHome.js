@@ -9,7 +9,7 @@ export default function MidHome() {
             <span className="main-para">
                 <p>Build software collaboratively from anywhere in the world, on any device, without spending a second on setup.</p>
             </span>
-            <Link to="/create-room">
+            <Link to="/repls">
                 <button className="main-button" >Start Creating</button>
             </Link>
         </main>

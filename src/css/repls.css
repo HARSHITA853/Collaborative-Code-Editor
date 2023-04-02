@@ -1,0 +1,113 @@
+.repls{
+    color: white;
+    width: 80%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: max-content;
+}
+.repls .bottom .new-file{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 3px;
+    height: 150px;
+    width: 180px;
+    border-radius: 4px;
+    margin: 10px 0px;
+    background-color: #1c2333;
+    border: 2px solid #0053a6;
+}
+.repls .bottom .new-file:active{
+    border: 1px solid #0d6efd;
+}
+.repls .bottom .new-file:hover{
+      cursor: pointer;
+    border: 1px solid #4d70a5;
+  }
+.repls-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    
+    /* align-items: center; */
+    /* justify-content: center; */
+}
+.repls-container-top p{
+    font-size: 16px;
+}
+.repls-container-bottom {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.repl{
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    gap: 8px;
+    flex-direction: row;
+    padding: 10px 3px;
+    height:max-content;
+    width: 300px;
+    margin: 10px 0px;
+    border: 2px solid #0053a6;
+    background-color: #1c2333;
+    border-radius: 8px;
+    /* box-shadow: 2px 2px #4d70a5; */
+}
+.repl:active{
+    border: 1px solid white;
+}
+.repl:hover{
+      cursor: pointer;
+    border: 1px solid rgba(220, 220, 220, 0.939);
+  }
+.repls .right-content h1{
+    font-size: 22px;
+    font-weight: bold;
+}
+.repls .right-content p{
+    font-size: 16px;
+}
+
+.repl-top{
+    width: 100%;
+    height: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* gap: 10px; */
+}
+.repl .left{
+    /* width: 100%; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid #6a6f76;
+    border-radius: 5px;
+    gap: 3px;
+}
+.repl .left img{
+    width: 80px;
+    height: 80px;
+}
+.repl .right{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: right;
+}
+.repl .right .date p{
+    font-size: 14px;
+  /* align-self: flex-end; */
+  text-align: right;
+
+}

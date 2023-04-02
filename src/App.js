@@ -8,15 +8,9 @@ import Login from "./Pages/Login";
 import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 import Navbar from "./Components/Navbar";
-import "./css/index.css";
-import "./css/home.css";
-import "./css/Editor.css";
-import "./css/register.css";
-import "./css/Responsive.css";
-import "./css/chat.css";
-import RunContextProvider from "./Context/RunContextProvider";
-import PrevDataProvider from "./Context/PrevDataProvider";
-import ChatContextProvider from "./Context/ChatContextProvider";
+import Repls from "./Pages/Repls";
+import Loading from "./Components/Loading";
+
 function App() {
   return (
     <>
@@ -37,11 +31,9 @@ function App() {
           }}
         />
       </div>
-      <RunContextProvider>
         <BrowserRouter>
-          <Navbar />
-          <PrevDataProvider>
-            <ChatContextProvider>
+            <Navbar />
+              <Loading/>    
               <Routes>
                 <Route index path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
@@ -50,11 +42,9 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/create-room" element={<CreateRoom />} />
                 <Route path="/editor/:roomId" element={<EditorPage />} />
+                <Route path="/repls" element={<Repls />} />
               </Routes>
-            </ChatContextProvider>
-          </PrevDataProvider>
         </BrowserRouter>
-      </RunContextProvider>
     </>
   );
 }

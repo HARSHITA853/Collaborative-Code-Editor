@@ -55,7 +55,49 @@
   .cr-box .form-section {
     margin-top: 0;
   }
+
+
+
+
+
+  
+  .chat {
+    height: 300px;
+    width: 100%;
+  }
+
+  .chat-footer{
+    gap: 5px;
+    padding: 2px;
+  }
+.message-container{
+  padding: 0px 4px;
 }
+
+
+
+.chat-footer input{
+  width: 80%;
+  font-size: 14px;
+  padding: 2px 3px;
+  line-height: 14px;
+}
+.chat-footer input{
+  
+}
+.chat-footer img{
+  width: 20px;
+  height: 20px;
+}
+
+
+}
+
+
+
+
+
+
 @media screen and (max-width: 768px) {
 }
 @media screen and (max-width: 640px) {

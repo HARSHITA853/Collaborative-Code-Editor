@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import runContext from '../Context/RunContext'
 function Output() {
   const{outputValue} = useContext(runContext);
+  
   return (
     <div className='output'>
       <div className="top-output">

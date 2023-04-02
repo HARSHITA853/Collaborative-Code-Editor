@@ -2,7 +2,7 @@
 .main-eWindow {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: center;
   gap: 10px;
   height: 90vh;
   width: 95%;
@@ -21,34 +21,35 @@
 }
 
 .out-chat{
+  width: 25%;
+  height: inherit;
   display: flex;
   flex-direction: column;
-  height: inherit;
-  gap: 20px;
   align-items: center;
-  justify-content: space-between;
-  flex-grow: 1;
+  justify-content: space-evenly;
 }
 
 
 .output {
-  border-radius: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 4px;
   width: 100%;
   color: white;
-  align-self: flex-start;
-  margin-top: 40px;
 }
+
+.midoutput{
+  width: inherit;
+}
+
 .midoutput textarea{
   background: #1e222c;
   width: 100%;
-  height: 200px;
+  height: 250px;
+  min-height: 150px;
+ max-height: 300px;
   border-radius: 5px;
   font-size: 14px;
-  padding: 5px 5px;
   color: white;
   overflow-y: hidden;
 }
@@ -67,6 +68,9 @@
   border: 1px solid white;
   padding: .7rem;
   border-radius: 50%;
+}
+.chat-icon:hover{
+  cursor: pointer;
 }
 .chat-icon i{
   color: white;
@@ -140,11 +144,11 @@
 
 .CodeMirror {
   height: 100% !important;
+  caret-color: red !important;
   font-size: 16px;
   padding-top: 20px;
   border-radius: 5px;
   /* background-color: #1c2333 !important; */
-  caret-color: red !important;
 }
 .CodeMirror:active {
   border: 1px solid #0d6efd;

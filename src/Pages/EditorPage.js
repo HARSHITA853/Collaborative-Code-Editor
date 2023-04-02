@@ -10,6 +10,7 @@ import Chatspace from '../Components/Chatspace'
 import ChatContext from '../Context/ChatContext'
 
 
+
 export default function EditorPage() {
   const socketRef = useRef(null);
   const codeRef = useRef(null)
@@ -18,23 +19,19 @@ export default function EditorPage() {
   const reactNavigator = useNavigate();
 
   const { SetClients} = useContext(runContext);
-  const {sendMessage} = useContext(ChatContext)
-
-
-  if (location.state === null) {
-    <Navigate to="/" replace={true} />
-  }
+  const {sendMessage} = useContext(ChatContext);
   
   // handle errors
   function handleErrors(err){
-    console.log("socket error", err);
-    toast.error(err);
     reactNavigator("/");
+    toast.error(err);
   }
   useEffect(() => {
     const init = async () => {
       socketRef.current = await initSocket();
-      socketRef.current.on('connect_error', (err) => handleErrors(err));
+      socketRef.current.on('connect_error', (err) => {
+        handleErrors(err);
+      });
       socketRef.current.on('connect_failed', (err) => handleErrors(err));
       socketRef.current.emit(ACTIONS.JOIN, {
         roomId,
@@ -50,6 +47,7 @@ export default function EditorPage() {
                 toast.success(`${username} joined the room.`);
                 sendMessage(socketRef.current,username,roomId,`${username} joined the chat!!`)
             }
+            
             SetClients(clients);
             socketRef.current.emit(ACTIONS.SYNC_CODE, {
                 code: codeRef.current,
@@ -83,7 +81,7 @@ export default function EditorPage() {
 
   return (
     <>
-      <div className='main-eWindow'>
+      {location.state===null ? <Navigate to="/" state="true"/> :<div className='main-eWindow'>
         <Editor socketRef={socketRef} roomId={roomId} onCodeChange={(code) => {
           codeRef.current = code;
         }} />
@@ -92,7 +90,7 @@ export default function EditorPage() {
         <Chatspace socketRef={socketRef} roomId={roomId} username={location.state.username}/>
         </div>
         
-      </div>
+      </div>}
     </>
   )
 }

@@ -25,7 +25,6 @@ export default function Navbar({ others }) {
       toast.success("Copied to Clipboard");
     } catch (err) {
       toast.error("Could not copy the Room ID");
-      console.error(err);
     }
   }
   function onLeave(){
@@ -50,7 +49,7 @@ export default function Navbar({ others }) {
         </div>
         {location.pathname.split("/")[1] === "editor" ? (
           <div className="client-div">
-            {clients.map((client) => {
+            {clients && clients.map((client) => {
               return (
                 <Client key={client.socketId} username={client.username} />
               );

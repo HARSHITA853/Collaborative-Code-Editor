@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef } from "react";
 import "codemirror/lib/codemirror.css";
 import "codemirror/mode/clike/clike";
-import "codemirror/theme/material.css";
+import "codemirror/theme/dracula.css";
 import "codemirror/addon/edit/closetag";
 import "codemirror/addon/edit/closebrackets";
 import CodeMirror from "codemirror";
@@ -13,7 +13,7 @@ import PrevDataContext from "../Context/PrevDataContext";
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const editorRef = useRef(null);
-  const { handleRun, inputValue, setInputValue, createFile } =
+  const { handleRun, inputValue, setInputValue, createFile,setOutputValue } =
     useContext(runContext);
 
   const {
@@ -24,6 +24,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
     saveButtonName,
     setSaveButtonName,
     updateFile,
+    setPrevData
   } = useContext(PrevDataContext);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
         document.getElementById("textArea"),
         {
           mode: { name: "clike", json: true },
-          theme: "material",
+          theme: "dracula",
           autoCloseBrackets: true,
           autoCloseTags: true,
           lineNumbers: true,
@@ -70,6 +71,12 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
   useEffect(() => {
     getFile(roomId);
     editorRef.current.setValue(prevData);
+    // return ()=>{
+    //   setPrevData("")
+    //   setFileName("untitled")
+    //   setSaveButtonName("save")
+    //   setOutputValue("")
+    // }
     // eslint-disable-next-line
   }, [prevData]);
 

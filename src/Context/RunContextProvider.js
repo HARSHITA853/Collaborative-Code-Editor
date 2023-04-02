@@ -7,7 +7,6 @@ const RunContextProvider = (props) => {
 
     // clients 
     const [clients, SetClients] = useState([])
-
     const [inputValue, setInputValue] = useState("");
 
   const [outputValue, setOutputValue] = useState("");
@@ -40,7 +39,8 @@ const RunContextProvider = (props) => {
         data:JSON.stringify({
           filename,
           data:inputValue,
-          roomId
+          roomId,
+          username:localStorage.getItem("username")
         })
       });
 
@@ -51,7 +51,7 @@ const RunContextProvider = (props) => {
   }
 
   return (
-    <runContext.Provider value={{ handleRun,outputValue,clients,SetClients,inputValue, setInputValue,createFile}}>
+    <runContext.Provider value={{ handleRun,outputValue,setOutputValue,clients,SetClients,inputValue, setInputValue,createFile}}>
       {props.children}
     </runContext.Provider>
   );

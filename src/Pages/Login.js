@@ -13,11 +13,10 @@ export default function Login() {
     e.preventDefault();
 
     if (!credentials.email || !credentials.password) {
-      // console.log("Room Id and username required")
       toast.error('email and passsword is required');
       return
     }
-    const response = await fetch(`${host}/api/auth/login`, {
+    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

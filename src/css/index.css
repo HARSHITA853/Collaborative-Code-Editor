@@ -107,3 +107,19 @@ p {
 p a {
   color: #00fff3;
 }
+
+
+/* loader */
+.loader{
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  background-color: #9d9ea1a4;
+}
