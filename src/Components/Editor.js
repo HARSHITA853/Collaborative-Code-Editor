@@ -10,10 +10,11 @@ import ACTIONS from "./Actions";
 import runContext from "../Context/RunContext";
 import { toast } from "react-hot-toast";
 import PrevDataContext from "../Context/PrevDataContext";
+import LoadContext from "../Context/LoadContext";
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const editorRef = useRef(null);
-  const { handleRun, inputValue, setInputValue, createFile,setOutputValue } =
+  const { handleRun, inputValue, setInputValue, createFile, setOutputValue } =
     useContext(runContext);
 
   const {
@@ -24,7 +25,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
     saveButtonName,
     setSaveButtonName,
     updateFile,
-    setPrevData
+    setPrevData,
   } = useContext(PrevDataContext);
 
   useEffect(() => {
@@ -69,14 +70,19 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
   }, [socketRef.current]);
 
   useEffect(() => {
-    getFile(roomId);
-    editorRef.current.setValue(prevData);
-    // return ()=>{
-    //   setPrevData("")
-    //   setFileName("untitled")
-    //   setSaveButtonName("save")
-    //   setOutputValue("")
-    // }
+    async function setData() {
+      const success = await getFile(roomId);
+      console.log(success)
+      if (success) {
+        editorRef.current.setValue(prevData);
+      } else {
+        setPrevData("");
+        setFileName("untitled");
+        setSaveButtonName("save");
+        setOutputValue("");
+      }
+    };
+      setData();
     // eslint-disable-next-line
   }, [prevData]);
 

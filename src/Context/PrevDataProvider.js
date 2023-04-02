@@ -9,23 +9,25 @@ function PrevDataProvider({ children }) {
   const [files,setFiles] = useState([]);
   const {setLoading} = useContext(LoadContext)
   async function getFile(roomId) {
-
-    const response = await axios({
-      method: "GET",
-      url: `${process.env.REACT_APP_BACKEND_URL}/api/files/${roomId}`,
-      headers: {
-        "Content-Type": "application/json",
-        authtoken: localStorage.getItem("authToken"),
-      },
-    });
-    const result = await response.data;
-    if (result.success) {
+    setLoading(true)
+    try {
+      const response = await axios({
+        method: "GET",
+        url: `${process.env.REACT_APP_BACKEND_URL}/api/files/${roomId}`,
+        headers: {
+          "Content-Type": "application/json",
+          authtoken: localStorage.getItem("authToken"),
+        },
+      });
+      const result = await response.data;
+      setLoading(false)
       setFileName(result.file.filename);
       setPrevData(result.file.data);
       setSaveButtonName("Update");
       return result.success;
-    } else {
-      return await result.success;
+    } catch (err) {
+      setLoading(false)
+      return false;
     }
   }
 
@@ -66,7 +68,7 @@ function PrevDataProvider({ children }) {
     const result = response.data;
     setFiles(result.files)
     setLoading(false)
-    console.log(result.files)
+    // console.log(result.files)
   }
   return (
     <PrevDataContext.Provider

@@ -5,7 +5,6 @@ import { Link, useNavigate } from 'react-router-dom';
 
 
 export default function Login() {
-  const host = process.env.REACT_APP_BACKEND_URL;
   const [credentials, setCredentials] = useState({ email: "", password: "" });
   const navigator = useNavigate();
   const handleSubmit = async (e) => {

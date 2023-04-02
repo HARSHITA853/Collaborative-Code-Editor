@@ -8,6 +8,7 @@ import Output from '../Components/Output'
 import runContext from '../Context/RunContext'
 import Chatspace from '../Components/Chatspace'
 import ChatContext from '../Context/ChatContext'
+import LoadContext from '../Context/LoadContext'
 
 
 
@@ -20,13 +21,14 @@ export default function EditorPage() {
 
   const { SetClients} = useContext(runContext);
   const {sendMessage} = useContext(ChatContext);
-  
+  const {setLoading} = useContext(LoadContext)
   // handle errors
   function handleErrors(err){
     reactNavigator("/");
     toast.error(err);
   }
   useEffect(() => {
+    
     const init = async () => {
       socketRef.current = await initSocket();
       socketRef.current.on('connect_error', (err) => {
@@ -79,6 +81,12 @@ export default function EditorPage() {
   // eslint-disable-next-line
   , []);
 
+  // useEffect(()=>{
+  //   setLoading(true)
+  //   return ()=>{
+  //     setLoading(false)
+  //   }
+  // },[])
   return (
     <>
       {location.state===null ? <Navigate to="/" state="true"/> :<div className='main-eWindow'>
