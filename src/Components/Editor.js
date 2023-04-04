@@ -1,6 +1,9 @@
-import React, { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import "codemirror/lib/codemirror.css";
 import "codemirror/mode/clike/clike";
+import "codemirror/mode/javascript/javascript";
+import "codemirror/mode/go/go";
+import "codemirror/mode/python/python";
 import "codemirror/theme/dracula.css";
 import "codemirror/addon/edit/closetag";
 import "codemirror/addon/edit/closebrackets";
@@ -14,8 +17,14 @@ import LoadContext from "../Context/LoadContext";
 
 const Editor = ({ socketRef, roomId, onCodeChange }) => {
   const editorRef = useRef(null);
-  const { handleRun, inputValue, setInputValue, createFile, setOutputValue } =
-    useContext(runContext);
+  const {
+    handleRun,
+    inputValue,
+    setInputValue,
+    createFile,
+    setOutputValue,
+    runWithCodexApi,
+  } = useContext(runContext);
 
   const {
     fileName,
@@ -27,13 +36,23 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
     updateFile,
     setPrevData,
   } = useContext(PrevDataContext);
-
+  const modeObject = {
+    java: "text/x-java",
+    cpp: "text/x-c++src",
+    c: "text/x-csrc",
+    py: "python",
+    js: "javascript",
+    go:"go"
+  };
+  const [language, setLanguage] = useState("java");
+  const [mode, setMode] = useState(modeObject[language]);
+  console.log(mode)
   useEffect(() => {
     async function init() {
       editorRef.current = CodeMirror.fromTextArea(
         document.getElementById("textArea"),
         {
-          mode: { name: "clike", json: true },
+          mode: { name: `${mode}`, json: true },
           theme: "dracula",
           autoCloseBrackets: true,
           autoCloseTags: true,
@@ -72,23 +91,23 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
   useEffect(() => {
     async function setData() {
       const success = await getFile(roomId);
-      console.log(success)
       if (success) {
         editorRef.current.setValue(prevData);
       } else {
         setPrevData("");
         setFileName("untitled");
-        setSaveButtonName("save");
+        setSaveButtonName("Save");
         setOutputValue("");
       }
-    };
-      setData();
+    }
+    setData();
     // eslint-disable-next-line
   }, [prevData]);
 
   async function handleRunClick() {
     if (inputValue) {
-      handleRun(inputValue, "cpp");
+      runWithCodexApi(language, inputValue); // with the CodeX api
+      // handleRun(inputValue, "cpp"); // with our own api
     } else {
       toast.error("Code must not be empty");
     }
@@ -101,7 +120,7 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
         setSaveButtonName("Update");
         toast.success("Saved successfully");
       } else {
-        toast.error("something wents wrong");
+        toast.error("something went's wrong");
       }
     } else {
       let success = await updateFile(roomId, fileName, inputValue);
@@ -109,11 +128,17 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
         setSaveButtonName("Update");
         toast.success("Saved successfully");
       } else {
-        toast.error("something wents wrong");
+        toast.error("something went's wrong");
       }
     }
   }
-
+  function handleLanguageChange(e) {
+    e.preventDefault();
+    setLanguage(e.target.value);
+  }
+  useEffect(()=>{
+    setMode(modeObject[language])
+  },[language])
   return (
     <div className="midEditor">
       <div className="filesOption">
@@ -125,10 +150,23 @@ const Editor = ({ socketRef, roomId, onCodeChange }) => {
             onChange={(e) => setFileName(e.target.value)}
           />
         </div>
+        <select
+          value={language}
+          onChange={handleLanguageChange}
+          name="languages"
+          id="lang"
+        >
+          <option value="js">JavaScript</option>
+          <option value="java">Java</option>
+          <option value="go">Golang</option>
+          <option value="py">Python</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+        </select>
         <div className="run">
-          <p onClick={handleRunClick}>
+          <button onClick={handleRunClick}>
             <i className="fa-solid fa-2xl fa-caret-right"></i> Run
-          </p>
+          </button>
         </div>
         <button className="savefile" onClick={handleSave}>
           {saveButtonName}

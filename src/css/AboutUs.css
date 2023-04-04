@@ -1,0 +1,62 @@
+.about-us {
+  max-width: 800px;
+  margin: 10px auto;
+  padding: 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.about-us .para {
+  height: 60vh;
+}
+.about-us h3{
+  color: #ffffff;
+  margin-top: 10px;
+}
+.about-us h1 {
+  color: #0d6efd;
+  margin: auto;
+  align-items: center;
+}
+
+.about-us .contributors {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.contributor-card {
+  width: 250px;
+  height: 350px;
+  text-align: center;
+  margin: 10px 10px;
+  background-color: #5ebdfdb3;
+  /* border: 1px solid #ccc; */
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  border-radius: 10px;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.contributor-card:hover {
+  box-shadow: 2px 2px 2px 2px rgba(44, 139, 255, 0.797);
+}
+
+.contributor-card img {
+  width: 200px;
+  height: 200px;
+  border-radius: 10px;
+  border: 1px solid black;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.contributor-card h3 {
+  margin: 0;
+  color: #0d6efd;
+}
+
+.contributor-card p {
+  margin: 10px 0;
+  height: 80%;
+}

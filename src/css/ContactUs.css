@@ -1,0 +1,66 @@
+.contact-us {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .contact-us h1 {
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  
+.contact-us form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #005288b3;
+    border: 1px solid #0d6efd;
+    box-shadow: 2px 2px rgba(50, 91, 255, 0.509);
+    padding: 2rem;
+    border-radius: 10px;
+  }
+  
+  .contact-us .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .form-group label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color:#fff;
+  }
+  
+  .form-group input,
+  .form-group textarea {
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .form-group textarea {
+    height: 150px;
+  }
+  
+  .submit-btn {
+    background-color: #0d6efd;
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border-radius: 5px;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .submit-btn:hover {
+    background-color: #0053a6;
+    box-shadow:  2px 2px rgba(50, 91, 255, 0.909);
+
+  }
