@@ -1,6 +1,8 @@
 .chat {
-  width: 300px;
-  height: 50%;
+  width: 100%;
+  height: 300px;
+  max-height: 400px;
+  /* min-height: 350px; */
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -13,22 +15,24 @@
 }
 
 .chat-header {
-  height: 100px;
+  height: 60px;
   width: inherit;
-  background: #334588;
+  background: #273249;
   color: white;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   border-top-right-radius: 10px;
   border-top-left-radius: 10px;
-  gap: 20px;
+  border-radius: 5px;
+  /* gap: 20px; */
 }
 .chat-para {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding-left: 20px;
 }
 .chat-para h1{
   font-size: 20px;
@@ -37,7 +41,7 @@
   font-size: 16px;
 }
 .chat-body {
-  height: 300px;
+  /* height: 300px; */
   width: inherit;
   overflow-y: scroll;
   /* border: 1px solid black; */
@@ -48,6 +52,7 @@
 
 .close-chat {
   /* width: inherit; */
+  padding-right: 20px;
 
 }
 
@@ -58,6 +63,7 @@
   width: inherit;
   display: flex;
   align-items: center;
+  justify-content: center;
   justify-content: flex-start;
   gap: 10px;
   margin: 20px 0;
@@ -69,31 +75,40 @@
 }
 .msg-box .msg {
   width: 200px;
-  background-color: #d4d5d654;
+
   font-size: 16px;
-  padding: 7px 10px;
+  padding: 3px 10px;
   border-radius: 7px;
   text-align: left;
 }
-
+.msg-box .msg strong{
+  font-size: 12px;
+} 
+.msg-box .msg p{
+    color: black;
+}
+.send{
+  background-color: #d9fdd3;
+}
 .receive {
   flex-direction: row-reverse;
+  background-color: #d4d5d654;
 }
 .chat-footer {
   width: inherit;
 }
 .chat-footer {
-  height: 80px;
+  height: 50px;
   width: inherit;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 10px;
 }
 
 .chat-footer input {
-  width: 230px;
-  height: 30px;
+  width: 200px;
+  height: 25px;
   font-size: 16px;
   padding: 3px 5px;
   border-radius: 7px;
@@ -106,7 +121,7 @@
 }
 
 .chat-footer img {
-  height: 30px;
-  width: 30px;
+  height: 25px;
+  width: 25px;
   cursor: pointer;
 }

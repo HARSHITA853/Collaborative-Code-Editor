@@ -3,6 +3,7 @@ import send from "../Images/send.png"
 import MessageBox from './MessageBox'
 import ChatContext from '../Context/ChatContext';
 import { v4 as uuidv4 } from 'uuid';
+import { toast } from 'react-hot-toast';
 
 
 function Chatspace({ socketRef, roomId, username }) {
@@ -12,6 +13,10 @@ function Chatspace({ socketRef, roomId, username }) {
   const [chatShow, setChatShow] = useState(false)
 
   function handleSendMessage() {
+    // if(message===""){
+    //   toast.error("please enter message");
+    //   return
+    // }
     sendMessage(socketRef.current, username, roomId, message);
     setMessage("");
   }
@@ -22,14 +27,20 @@ function Chatspace({ socketRef, roomId, username }) {
     receiveMessage(socketRef.current);
     // eslint-disable-next-line
   }, [socketRef.current])
-
+  const handleEnterEvent = (e) => {
+    if (e.code === "Enter" || e.code === "NumpadEnter") {
+      // onJoinClick();
+      sendMessage(socketRef.current, username, roomId, message);
+      setMessage("");
+    }
+  }
   return (
     <>
       <section className={`${chatShow ? "" : "display-none"} chat `} >
         <header className="chat-header">
           <div className="chat-para">
             <h1>Chat Space</h1>
-            <p>Welcome!</p>
+            {/* <p>Welcome!</p> */}
           </div>
           <div className="close-chat">
           <i className="fa-solid fa-2x fa-xmark" onClick={(e)=>{
@@ -48,7 +59,7 @@ function Chatspace({ socketRef, roomId, username }) {
           </div>
         </div>
         <div className="chat-footer">
-          <input type="text" name="message" placeholder="Write a response... " value={message
+          <input required type="text" name="message" placeholder="Write a response... " onKeyUp={handleEnterEvent} value={message
           } onChange={(e) => setMessage(e.target.value)} />
           <img src={send} alt=""  onClick={handleSendMessage} />
         </div>

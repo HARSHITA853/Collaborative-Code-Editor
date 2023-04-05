@@ -1,5 +1,4 @@
 import React from 'react'
-import Client from "./Client";
 
 
 
@@ -7,12 +6,13 @@ import Client from "./Client";
 function MessageBox({ username, message, time, type }) {
     return (
         <>
-            <div className={`msg-box ${type !== "receive" ? "receive" : ""}`}>
-                <div className="name">
-                <Client username={username}/>
-                </div>
+            <div className={`msg-box ${type !== "receive" ? "send" : "receive"}`}>
+                {/* <div className="name">
+                </div> */}
                 <div className="msg">
-                    {message}
+                <strong> {type === "send"?
+                "you" :username}</strong>
+                    <p>{message}</p>
                 </div>
             </div>
         </>
