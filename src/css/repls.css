@@ -1,6 +1,6 @@
 .repls{
     color: white;
-    width: 80%;
+    width: 90%;
     margin: auto;
     display: flex;
     flex-direction: column;
@@ -39,21 +39,19 @@
     font-size: 16px;
 }
 .repls-container-bottom {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-around;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    place-items: center;
 }
 
 .repl{
+    position: relative;
     display: flex;
     align-items: center;
     justify-content:center;
     gap: 8px;
     flex-direction: row;
     padding: 10px 3px;
-    height:max-content;
     width: 300px;
     margin: 10px 0px;
     border: 2px solid #0053a6;
@@ -64,8 +62,10 @@
 .repl:active{
     border: 1px solid white;
 }
+.repl .right:hover{
+    cursor: pointer;
+}
 .repl:hover{
-      cursor: pointer;
     border: 1px solid rgba(220, 220, 220, 0.939);
   }
 .repls .right-content h1{
@@ -110,4 +110,12 @@
   /* align-self: flex-end; */
   text-align: right;
 
+}
+.repl .delete{
+    position: absolute;
+    right: 8px;
+    top: 5px;
+}
+.repl .delete i:hover{
+    cursor: pointer;
 }

@@ -1,7 +1,7 @@
 import React, { useContext } from 'react'
 import runContext from '../Context/RunContext'
-function Output() {
-  const{outputValue} = useContext(runContext);
+function Output({output, setOutput}) {
+
   
   return (
     <div className='output'>
@@ -9,7 +9,7 @@ function Output() {
         <p>Output</p>
       </div>
       <div className="midoutput">
-        <textarea name="output" readOnly value={outputValue}>
+        <textarea name="output" readOnly value={output}>
         </textarea>
       </div>
     </div>

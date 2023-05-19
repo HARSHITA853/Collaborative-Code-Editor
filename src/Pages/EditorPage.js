@@ -1,4 +1,4 @@
-import React, {  useRef, useEffect, useContext, } from 'react'
+import React, {  useRef, useEffect, useContext, useState, } from 'react'
 import Editor from '../Components/Editor'
 import { initSocket } from '../socketInit'
 import ACTIONS from '../Components/Actions'
@@ -22,6 +22,11 @@ export default function EditorPage() {
   const { SetClients} = useContext(runContext);
   const {sendMessage} = useContext(ChatContext);
   const {setLoading} = useContext(LoadContext)
+
+  const [output, setOutput] = useState("")
+
+
+
   // handle errors
   function handleErrors(err){
     reactNavigator("/");
@@ -92,9 +97,9 @@ export default function EditorPage() {
       {location.state===null ? <Navigate to="/" state="true"/> :<div className='main-eWindow'>
         <Editor socketRef={socketRef} roomId={roomId} onCodeChange={(code) => {
           codeRef.current = code;
-        }} />
+        }} output={output} setOutput={setOutput} />
         <div className='out-chat'>
-        <Output/>
+        <Output output={output} setOutput={setOutput}/>
         <Chatspace socketRef={socketRef} roomId={roomId} username={location.state.username}/>
         </div>
         

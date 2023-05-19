@@ -90,15 +90,25 @@
   height: 20px;
 }
 
+.repls{
+  width: 90%;
+}
+.repl{
+  width: 270px;
+}
+.repls-container-bottom{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 
 }
 
 
 
 
-
-
 @media screen and (max-width: 768px) {
+  .repls-container-bottom{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 }
 @media screen and (max-width: 640px) {
   main {
@@ -167,6 +177,8 @@
   .form-section input[type="button"] {
     width: 75px;
   }
+
+
 }
 
 @media screen and (max-width: 450px) {
