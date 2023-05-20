@@ -1,20 +1,8 @@
 # Collaborative Code Editor - A realtime collaborative code editor
 
-A brief description of your project.
-<!-- ![Screenshot (25)](https://github.com/ChaitanyGhadigaonkar/Collaborative-Code-Editor/assets/110347815/bfeacd17-ab1b-4856-8074-a8b9803a1216) -->
+A collaborative code editor is a real-time tool that allows multiple people to write and edit code together. It provides a shared workspace where changes made by one person are immediately visible to others.
 
-## Table of Contents
-
-- [Project Description](#project-description)
-- [Technologies](#technologies)
-- [Installation](#installation)
-- [Features](#features)
-
-
-
-## Project Description
-
-Provide a detailed description of your project. Explain its purpose, features, and any other relevant information.
+![image](https://github.com/ChaitanyGhadigaonkar/Collaborative-Code-Editor/assets/110347815/2a5b45ad-4e7d-4ff7-a09b-44f9db433689)
 
 ## Technologies
 
@@ -33,7 +21,3 @@ Follow these steps to install and set up the project locally:
 
    ```shell
    git clone https://github.com/ChaitanyGhadigaonkar/Collaborative-Code-Editor
-
-## Features
-
-
