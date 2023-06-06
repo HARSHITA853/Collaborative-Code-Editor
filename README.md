@@ -21,3 +21,21 @@ Follow these steps to install and set up the project locally:
 
    ```shell
    git clone https://github.com/ChaitanyGhadigaonkar/Collaborative-Code-Editor
+2. Install Node modules of client
+   
+   ```shell
+   npm install
+3. Install Node modules of Backend
+   
+   ```shell
+   cd .\Backend\
+   
+   npm install
+4. Start server
+   
+   ```shell
+   npm run server
+5. Back to main directory and Start Client
+
+   ```shell
+   npm start
