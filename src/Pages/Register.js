@@ -1,64 +1,109 @@
-import React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { Link } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom';
-const host = process.env.REACT_APP_BACKEND_URL;
+import { Link, useNavigate } from 'react-router-dom';
+
+const host = process.env.REACT_APP_API_URL; // make sure your .env has this
 
 export default function Register() {
-  const [credentials, setCredentials] = useState({ username: "", email: "", password: "", cPassword: "" });
+  const [credentials, setCredentials] = useState({
+    username: "",
+    email: "",
+    password: "",
+    cPassword: ""
+  });
 
   const navigator = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if(!credentials.username[0] || !credentials.email[0] || !credentials.password[0] || !credentials.cPassword[0]){
-      toast.error("All fields are mandetory");
+
+    const { username, email, password, cPassword } = credentials;
+
+    if (!username || !email || !password || !cPassword) {
+      toast.error("All fields are mandatory");
+      return;
     }
-    if(credentials.password[0].length !== 8){
-      toast.error("Password must be of length 8");
-    }else if (credentials.password[0] !== credentials.cPassword[0]) {
-      toast.error("Password and confirm password are not matching");
-    } else {
+
+    if (password.length !== 8) {
+      toast.error("Password must be 8 characters long");
+      return;
+    }
+
+    if (password !== cPassword) {
+      toast.error("Password and confirm password do not match");
+      return;
+    }
+
+    try {
       const response = await fetch(`${host}/api/auth/adduser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ username: credentials.username[0], email: credentials.email[0], password: credentials.password[0] })
-      })
+        body: JSON.stringify({ username, email, password })
+      });
+
       const result = await response.json();
+
       if (result.success === true) {
-        toast.success('Sucessfully created the account');
+        toast.success('Successfully created the account');
         navigator("/login");
       } else {
-        toast.error("Something wents wrong please try again");
-        navigator("/sign-up");
+        toast.error(result.message || "Something went wrong, please try again");
       }
+    } catch (err) {
+      console.error("Error during signup:", err);
+      toast.error("Server error, please try again later");
     }
-  }
+  };
 
   const handleChange = (e) => {
-    setCredentials({ ...credentials, [e.target.name]: [e.target.value] });
-  }
-  return (<>
+    setCredentials({ ...credentials, [e.target.name]: e.target.value });
+  };
+
+  return (
     <div className='register'>
       <h1>Create an Account</h1>
       <div className="formClass">
-
-        <form method='post'  >
-          <input id='userInput' type="text" placeholder='username' name='username' value={credentials.username} onChange={handleChange} required />
-          <input id='emailInput' type="email" placeholder='Email address' name='email' value={credentials.email} onChange={handleChange} required />
-          <input id='passInput' type="password" placeholder='Password' name='password' value={credentials.password} onChange={handleChange} required />
-          <input type="password" placeholder='Confirm Password' name='cPassword' value={credentials.cPassword} onChange={handleChange} required />
-          <input type="button"  value="+ Create Account" onClick={handleSubmit} />
-          <p>Have an account ?
-            <Link to="/login">Log in</Link></p>
-
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder='Username'
+            name='username'
+            value={credentials.username}
+            onChange={handleChange}
+            required
+          />
+          <input
+            type="email"
+            placeholder='Email address'
+            name='email'
+            value={credentials.email}
+            onChange={handleChange}
+            required
+          />
+          <input
+            type="password"
+            placeholder='Password'
+            name='password'
+            value={credentials.password}
+            onChange={handleChange}
+            required
+          />
+          <input
+            type="password"
+            placeholder='Confirm Password'
+            name='cPassword'
+            value={credentials.cPassword}
+            onChange={handleChange}
+            required
+          />
+          <button type="submit">+ Create Account</button>
+          <p>
+            Have an account? <Link to="/login">Log in</Link>
+          </p>
         </form>
       </div>
-
     </div>
-  </>
-  )
+  );
 }

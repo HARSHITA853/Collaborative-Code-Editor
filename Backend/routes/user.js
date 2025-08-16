@@ -1,65 +1,51 @@
-const express = require("express");
-const router = express.Router();
-const httpCodes = require("http-status-codes");
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
-// models
-const User = require("../models/User");
-const token = require("jsonwebtoken");
+// User Schema
+const UserSchema = new mongoose.Schema({
+  username: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true,
+  },
+  password: {
+    type: String,
+    required: true,
+    minlength: 8,
+  },
+});
 
-// middleware
-const fetchuser = require("../middleware/fetchuser");
-
-// sign up the user
-router.post("/adduser", async (req, res) => {
+// 🔹 Hash password before saving
+UserSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next(); // Only hash if changed
   try {
-    let { username, email, password } = req.body;
-    const result = await User.create({ username, email, password });
-    res.status(httpCodes.StatusCodes.CREATED).json({ result, success: true });
+    this.password = await bcrypt.hash(this.password, 10); // saltRounds = 10
+    next();
   } catch (err) {
-    res
-      .status(httpCodes.StatusCodes.BAD_REQUEST)
-      .json({ err: err.message, success: false });
+    next(err);
   }
 });
 
-// login
-router.post("/login", async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email });
-    if (!(await user.comparePassword(password))) {
-      res
-        .status(httpCodes.StatusCodes.BAD_REQUEST)
-        .send({ success: false, err: "Invalid Credentials" });
-    } else {
-      const authtoken = await user.createToken();
-      res
-        .status(httpCodes.StatusCodes.OK)
-        .json({ authtoken, success: true, username: user.username });
-    }
-  } catch (err) {
-    res
-      .status(httpCodes.StatusCodes.BAD_REQUEST)
-      .json({ err: err.message, success: false });
-  }
-});
+// 🔹 Compare password
+UserSchema.methods.comparePassword = async function (enteredPassword) {
+  return await bcrypt.compare(enteredPassword, this.password);
+};
 
-// Get datails of the user
-router.get("/getuser", fetchuser, async (req, res) => {
-  try {
-    const _id = req.user.id;
-    const user = await User.findById({ _id }).select("-password");
-    res
-      .status(203)
-      .json({ msg: "valid user with its token", success: true, user });
-  } catch (err) {
-    res
-      .status(400)
-      .json({
-        success: false,
-        err: "please authenticate with valid auth token",
-      });
-  }
-});
+// 🔹 Generate JWT token
+UserSchema.methods.createToken = function () {
+  return jwt.sign(
+    { id: this._id },
+    process.env.JWT_SECRET || "secretkey", // fallback secret
+    { expiresIn: "1h" } // token valid for 1 hour
+  );
+};
 
-module.exports = router;
+module.exports = mongoose.model("User", UserSchema);
